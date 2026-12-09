@@ -710,7 +710,7 @@ function renderBusiness() {
   });
   $$("[data-bg]").forEach(el => { const u = safeUrl(BI[el.dataset.bg]); if (u) setLazyBg(el, u); });
 
-  $("[data-photo]").forEach(el => {
+  $$("[data-photo]").forEach(el => {
     const url = safeUrl(BI[el.dataset.photo]);
     if (!url) return;
     const template = document.createElement("template");
@@ -725,7 +725,7 @@ function renderBusiness() {
     el.addEventListener("error", () => apply(original), {once:true});
     apply(names.map(name => next.getAttribute(name)));
   });
-  $("[data-href]").forEach(el => { const u = safeUrl(BI[el.dataset.href]); u ? el.href = u : el.classList.add("hide"); });
+  $$("[data-href]").forEach(el => { const u = safeUrl(BI[el.dataset.href]); u ? el.href = u : el.classList.add("hide"); });
   $$("[data-src]").forEach(el => { const u = safeUrl(BI[el.dataset.src]); u ? el.src = u : el.classList.add("hide"); });
   $$("[data-if]").forEach(el => { if (!BI[el.dataset.if]) el.classList.add("hide"); });
   $$("[data-tel]").forEach(el => { if (BI.phone) { el.textContent = BI.phone; el.href = "tel:" + BI.phone.replace(/[^\d+]/g,""); } });
@@ -903,7 +903,7 @@ let io;
 function observeReveal() {
   if (!("IntersectionObserver" in window)) return;
   io = io || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove("pending"); x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:0});
-  $(".reveal:not(.in)").forEach(el => {
+  $$(".reveal:not(.in)").forEach(el => {
     if (!el.getClientRects().length) return;
     el.classList.add("pending");
     io.observe(el);
@@ -914,4 +914,5 @@ load();
 </script>
 </body>
 </html>
+
 
