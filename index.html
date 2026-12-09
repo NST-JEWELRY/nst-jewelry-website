@@ -233,7 +233,7 @@ footer a:hover{color:var(--gold)}
 
 .status{position:fixed;left:16px;bottom:16px;background:#fff3cd;color:#664d03;font-size:13px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:90;max-width:360px}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.pending{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 
 /* Typography alignment with the original NST/Base44 presentation */
@@ -344,14 +344,14 @@ h2{line-height:1.25;letter-spacing:-.015em}
 <section class="page-hero" id="customHero" data-bg="customJewelryImage">
   <div class="wrap"><div class="eyebrow">Custom Jewelry</div><h1>ออกแบบและสั่งทำเครื่องประดับ</h1><p>ออกแบบรอบตัวคุณ — ตั้งแต่ภาพร่างแรกจนถึงขั้นตอนสุดท้าย</p></div>
 </section>
-<section class="page-hero" id="servicesHero" data-bg="aboutImage">
+<section class="page-hero" id="servicesHero" data-bg="servicesHeroImage">
   <div class="wrap"><div class="eyebrow">Our Services</div><h1>บริการของเรา</h1><p>บริการเครื่องประดับครบวงจรโดยช่างผู้ชำนาญ</p></div>
 </section>
 <section class="page-hero" id="aboutHero">
   <div class="wrap"><div class="eyebrow">Our Story</div><h1>เกี่ยวกับเรา</h1></div>
 </section>
-<section class="page-hero" id="contactHero">
-  <div class="wrap"><div class="eyebrow">Get In Touch</div><h1>ติดต่อเรา</h1><p>มีคำถาม ขอสั่งทำ หรือนัดหมายเข้าชม — ยินดีรับการติดต่อเสมอ</p></div>
+<section class="page-hero" id="contactHero" data-bg="contactHeroImage">
+  <div class="wrap"><div class="eyebrow">Get In Touch</div><h1>ติดต่อเรา</h1><p class="pre" data-bi="contactIntro">มีคำถาม ขอสั่งทำ หรือนัดหมายเข้าชม — ยินดีรับการติดต่อเสมอ</p></div>
 </section>
 
 <section id="collections">
@@ -428,12 +428,12 @@ h2{line-height:1.25;letter-spacing:-.015em}
       <h2>เกี่ยวกับ <span data-bi="businessName">NST JEWELRY</span></h2>
       <p class="pre" data-bi="aboutContent"></p>
     </div>
-    <figure class="about-main-photo reveal" style="background-color:#858682"><img src="./assets/img/storefront-800.webp" srcset="./assets/img/storefront-480.webp 480w, ./assets/img/storefront-800.webp 800w, ./assets/img/storefront-1200.webp 1200w, ./assets/img/storefront-1600.webp 1600w" sizes="(max-width:720px) 100vw, 560px" width="1600" height="2133" alt="หน้าร้าน NST JEWELRY" loading="lazy" decoding="async" onload="this.classList.add('ok')"></figure>
+    <figure class="about-main-photo reveal" style="background-color:#858682"><img data-photo="aboutStorefrontImage" src="./assets/img/storefront-800.webp" srcset="./assets/img/storefront-480.webp 480w, ./assets/img/storefront-800.webp 800w, ./assets/img/storefront-1200.webp 1200w, ./assets/img/storefront-1600.webp 1600w" sizes="(max-width:720px) 100vw, 560px" width="1600" height="2133" alt="หน้าร้าน NST JEWELRY" loading="lazy" decoding="async" onload="this.classList.add('ok')"></figure>
   </div>
   <div class="wrap store-gallery reveal" aria-label="ภาพหน้าร้านและภายในร้าน NST JEWELRY">
-    <figure style="background-color:#858682"><img src="./assets/img/storefront-800.webp" srcset="./assets/img/storefront-480.webp 480w, ./assets/img/storefront-800.webp 800w, ./assets/img/storefront-1200.webp 1200w, ./assets/img/storefront-1600.webp 1600w" sizes="(max-width:720px) 100vw, 470px" width="1600" height="2133" alt="หน้าร้าน NST JEWELRY" loading="lazy" decoding="async" onload="this.classList.add('ok')"><figcaption>หน้าร้าน NST JEWELRY</figcaption></figure>
-    <figure style="background-color:#828788"><img src="./assets/img/store-interior-800.webp" srcset="./assets/img/store-interior-480.webp 480w, ./assets/img/store-interior-800.webp 800w, ./assets/img/store-interior-1200.webp 1200w, ./assets/img/store-interior-1600.webp 1600w" sizes="(max-width:720px) 100vw, 760px" width="1600" height="2133" alt="บรรยากาศภายในร้าน NST JEWELRY" loading="lazy" decoding="async" onload="this.classList.add('ok')"><figcaption>บรรยากาศภายในร้าน</figcaption></figure>
-    <figure style="background-color:#585e5f"><img src="./assets/img/store-interior-wall-800.webp" srcset="./assets/img/store-interior-wall-480.webp 480w, ./assets/img/store-interior-wall-800.webp 800w, ./assets/img/store-interior-wall-1200.webp 1200w" sizes="(max-width:720px) 100vw, 760px" width="1200" height="900" alt="พื้นที่จัดแสดงแบบเครื่องประดับภายในร้าน" loading="lazy" decoding="async" onload="this.classList.add('ok')"><figcaption>พื้นที่จัดแสดงแบบเครื่องประดับ</figcaption></figure>
+    <figure style="background-color:#858682"><img data-photo="aboutStorefrontImage" src="./assets/img/storefront-800.webp" srcset="./assets/img/storefront-480.webp 480w, ./assets/img/storefront-800.webp 800w, ./assets/img/storefront-1200.webp 1200w, ./assets/img/storefront-1600.webp 1600w" sizes="(max-width:720px) 100vw, 470px" width="1600" height="2133" alt="หน้าร้าน NST JEWELRY" loading="lazy" decoding="async" onload="this.classList.add('ok')"><figcaption>หน้าร้าน NST JEWELRY</figcaption></figure>
+    <figure style="background-color:#828788"><img data-photo="aboutInteriorImage" src="./assets/img/store-interior-800.webp" srcset="./assets/img/store-interior-480.webp 480w, ./assets/img/store-interior-800.webp 800w, ./assets/img/store-interior-1200.webp 1200w, ./assets/img/store-interior-1600.webp 1600w" sizes="(max-width:720px) 100vw, 760px" width="1600" height="2133" alt="บรรยากาศภายในร้าน NST JEWELRY" loading="lazy" decoding="async" onload="this.classList.add('ok')"><figcaption>บรรยากาศภายในร้าน</figcaption></figure>
+    <figure style="background-color:#585e5f"><img data-photo="aboutDisplayImage" src="./assets/img/store-interior-wall-800.webp" srcset="./assets/img/store-interior-wall-480.webp 480w, ./assets/img/store-interior-wall-800.webp 800w, ./assets/img/store-interior-wall-1200.webp 1200w" sizes="(max-width:720px) 100vw, 760px" width="1200" height="900" alt="พื้นที่จัดแสดงแบบเครื่องประดับภายในร้าน" loading="lazy" decoding="async" onload="this.classList.add('ok')"><figcaption>พื้นที่จัดแสดงแบบเครื่องประดับ</figcaption></figure>
   </div>
 </section>
 
@@ -548,6 +548,9 @@ const mapBusiness = x => ({...x,
   afterSalesContent:x.after_sales_content, contactIntro:x.contact_intro,
   openingHours:x.hours, footerDescription:x.footer_description,
   lineQrImage:x.line_qr_image, googleMapsUrl:x.google_maps_url, mapEmbed:x.map_embed,
+  aboutStorefrontImage:x.about_storefront_image, aboutInteriorImage:x.about_interior_image,
+  aboutDisplayImage:x.about_display_image, servicesHeroImage:x.services_hero_image,
+  customJewelryImage:x.custom_jewelry_image, contactHeroImage:x.contact_hero_image,
   craftsmanshipImage:x.craftsmanship_image, afterSalesImage:x.after_sales_image,
   logoUrl:x.logo_url, homeHeroImage:x.home_hero_image,
   categoryRingsImage:x.category_rings_image, categoryNecklacesImage:x.category_necklaces_image,
@@ -706,7 +709,23 @@ function renderBusiness() {
     el.textContent = v; el.classList.remove("hide");
   });
   $$("[data-bg]").forEach(el => { const u = safeUrl(BI[el.dataset.bg]); if (u) setLazyBg(el, u); });
-  $$("[data-href]").forEach(el => { const u = safeUrl(BI[el.dataset.href]); u ? el.href = u : el.classList.add("hide"); });
+
+  $("[data-photo]").forEach(el => {
+    const url = safeUrl(BI[el.dataset.photo]);
+    if (!url) return;
+    const template = document.createElement("template");
+    template.innerHTML = "<img " + imgAttrs(url, el.sizes) + ">";
+    const next = template.content.firstElementChild;
+    const names = ["srcset", "src"];
+    const original = names.map(name => el.getAttribute(name));
+    const apply = values => names.forEach((name, index) => {
+      if (values[index] == null) el.removeAttribute(name);
+      else el.setAttribute(name, values[index]);
+    });
+    el.addEventListener("error", () => apply(original), {once:true});
+    apply(names.map(name => next.getAttribute(name)));
+  });
+  $("[data-href]").forEach(el => { const u = safeUrl(BI[el.dataset.href]); u ? el.href = u : el.classList.add("hide"); });
   $$("[data-src]").forEach(el => { const u = safeUrl(BI[el.dataset.src]); u ? el.src = u : el.classList.add("hide"); });
   $$("[data-if]").forEach(el => { if (!BI[el.dataset.if]) el.classList.add("hide"); });
   $$("[data-tel]").forEach(el => { if (BI.phone) { el.textContent = BI.phone; el.href = "tel:" + BI.phone.replace(/[^\d+]/g,""); } });
@@ -831,7 +850,7 @@ function renderPromo(list) {
 /* ---------- โหลดข้อมูลทั้งหมดจากหลังบ้าน ---------- */
 async function load() {
   const [bi, cats, prods, reviews, faq, promo] = await Promise.allSettled([
-    query("business_information", q => q.eq("published", true).limit(1)),
+    query("business_information", q => q.eq("published", true).order("created_at", {ascending:false}).order("id").limit(1)),
     query("categories", q => q.eq("published", true).order("sort_order")),
     query("products", q => q.select("*, categories(slug)").eq("published", true).order("created_at", {ascending:false}).limit(500)),
     query("reviews", q => q.eq("display_status", "published").order("review_date", {ascending:false}).limit(6)),
@@ -843,7 +862,7 @@ async function load() {
   BI.customJewelryImage = BI.customJewelryImage || LOCAL_ASSETS.sections.customJewelryImage;
   BI.craftsmanshipImage = BI.craftsmanshipImage || LOCAL_ASSETS.sections.craftsmanshipImage;
   BI.afterSalesImage = BI.afterSalesImage || LOCAL_ASSETS.sections.afterSalesImage;
-  BI.aboutImage = BI.aboutImage || LOCAL_ASSETS.sections.aboutImage;
+  BI.servicesHeroImage = BI.servicesHeroImage || LOCAL_ASSETS.sections.aboutImage;
   BI.lineQrImage = BI.lineQrImage || LOCAL_ASSETS.sections.lineQrImage;
   CATS = (ok(cats) || []).map(mapCategory);
   PRODUCTS = (ok(prods) || []).map(mapProduct).sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
@@ -882,8 +901,13 @@ $("#yr").textContent = new Date().getFullYear();
 
 let io;
 function observeReveal() {
-  io = io || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.1});
-  $$(".reveal:not(.in)").forEach(el => io.observe(el));
+  if (!("IntersectionObserver" in window)) return;
+  io = io || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove("pending"); x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:0});
+  $(".reveal:not(.in)").forEach(el => {
+    if (!el.getClientRects().length) return;
+    el.classList.add("pending");
+    io.observe(el);
+  });
 }
 observeReveal();
 load();
