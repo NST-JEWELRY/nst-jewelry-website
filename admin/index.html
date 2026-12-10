@@ -28,6 +28,7 @@ const websitePages = {
   ]],
   about: ["About Us", [
     "about_text",
+    ["about_hero_image","รูป Hero หน้าเกี่ยวกับเรา","image","wide"],
     ["about_storefront_image","รูปหน้าร้าน","image","wide"],
     ["about_interior_image","รูปภายในร้าน","image","wide"],
     ["about_display_image","รูปพื้นที่จัดแสดง","image","wide"]
@@ -147,4 +148,5 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 $('#search')?.addEventListener?.('input',()=>{});$('#editForm').onsubmit=save;$('#editForm').addEventListener('input',e=>{if(e.target.dataset.imageInput)updateImagePreview(e.target.name)});$('#closeModal').onclick=$('#cancel').onclick=closeModal;$('#loginForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('#email').value,password:$('#password').value});$('#loginMsg').textContent=error?error.message:'';if(!error)boot()};$('#logout').onclick=async()=>{await db.auth.signOut();location.reload()};$('#viewSite').onclick=()=>location.href='../?view=home#top';$('#view').addEventListener('input',e=>{if(e.target.id==='search'){const q=e.target.value.toLowerCase();draw(rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q)))}});boot();
 $('#editForm').addEventListener('change',e=>{if(e.target.dataset.fileInput)uploadImages(e.target.dataset.fileInput,e.target.files)});$('#editForm').addEventListener('dragover',e=>{const zone=e.target.closest('[data-upload-zone]');if(!zone)return;e.preventDefault();zone.classList.add('dragover')});$('#editForm').addEventListener('dragleave',e=>{const zone=e.target.closest('[data-upload-zone]');if(zone)zone.classList.remove('dragover')});$('#editForm').addEventListener('drop',e=>{const zone=e.target.closest('[data-upload-zone]');if(!zone)return;e.preventDefault();zone.classList.remove('dragover');uploadImages(zone.dataset.uploadZone,e.dataTransfer.files)});
 </script></body></html>
+
 
