@@ -866,7 +866,7 @@ async function load() {
   BI.craftsmanshipImage = BI.craftsmanshipImage || LOCAL_ASSETS.sections.craftsmanshipImage;
   BI.afterSalesImage = BI.afterSalesImage || LOCAL_ASSETS.sections.afterSalesImage;
   BI.servicesHeroImage = BI.servicesHeroImage || LOCAL_ASSETS.sections.aboutImage;
-  BI.aboutHeroImage = BI.aboutHeroImage || BI.aboutStorefrontImage || LOCAL_ASSETS.sections.aboutImage;
+  BI.aboutHeroImage = BI.aboutHeroImage || LOCAL_ASSETS.sections.aboutImage;
   BI.lineQrImage = BI.lineQrImage || LOCAL_ASSETS.sections.lineQrImage;
   CATS = (ok(cats) || []).map(mapCategory);
   PRODUCTS = (ok(prods) || []).map(mapProduct).sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
