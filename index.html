@@ -341,7 +341,7 @@ h2{line-height:1.25;letter-spacing:-.015em}
 <section class="page-hero" id="collectionsHero">
   <div class="wrap"><div class="eyebrow">Collections</div><h1>คอลเลกชันเครื่องประดับ</h1><p>เลือกชมชิ้นงานตามหมวดหมู่และความต้องการของคุณ</p></div>
 </section>
-<section class="page-hero" id="customHero" data-bg="customJewelryImage">
+<section class="page-hero" id="customHero" data-bg="customHeroImage">
   <div class="wrap"><div class="eyebrow">Custom Jewelry</div><h1>ออกแบบและสั่งทำเครื่องประดับ</h1><p>ออกแบบรอบตัวคุณ — ตั้งแต่ภาพร่างแรกจนถึงขั้นตอนสุดท้าย</p></div>
 </section>
 <section class="page-hero" id="servicesHero" data-bg="servicesHeroImage">
@@ -551,6 +551,7 @@ const mapBusiness = x => ({...x,
   aboutHeroImage:x.about_hero_image,
   aboutStorefrontImage:x.about_storefront_image, aboutInteriorImage:x.about_interior_image,
   aboutDisplayImage:x.about_display_image, servicesHeroImage:x.services_hero_image,
+  customHeroImage: Object.hasOwn(x, "custom_hero_image") ? x.custom_hero_image : x.custom_jewelry_image,
   customJewelryImage:x.custom_jewelry_image, contactHeroImage:x.contact_hero_image,
   craftsmanshipImage:x.craftsmanship_image, afterSalesImage:x.after_sales_image,
   logoUrl:x.logo_url, homeHeroImage:x.home_hero_image,
@@ -860,6 +861,7 @@ async function load() {
   ]);
   const ok = r => r.status === "fulfilled" ? r.value : null;
   BI = mapBusiness((ok(bi) || [])[0] || {});
+  BI.customHeroImage ||= LOCAL_ASSETS.sections.customJewelryImage;
   BI.customJewelryImage = BI.customJewelryImage || LOCAL_ASSETS.sections.customJewelryImage;
   BI.craftsmanshipImage = BI.craftsmanshipImage || LOCAL_ASSETS.sections.craftsmanshipImage;
   BI.afterSalesImage = BI.afterSalesImage || LOCAL_ASSETS.sections.afterSalesImage;
