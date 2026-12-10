@@ -347,7 +347,7 @@ h2{line-height:1.25;letter-spacing:-.015em}
 <section class="page-hero" id="servicesHero" data-bg="servicesHeroImage">
   <div class="wrap"><div class="eyebrow">Our Services</div><h1>บริการของเรา</h1><p>บริการเครื่องประดับครบวงจรโดยช่างผู้ชำนาญ</p></div>
 </section>
-<section class="page-hero" id="aboutHero">
+<section class="page-hero" id="aboutHero" data-bg="aboutHeroImage">
   <div class="wrap"><div class="eyebrow">Our Story</div><h1>เกี่ยวกับเรา</h1></div>
 </section>
 <section class="page-hero" id="contactHero" data-bg="contactHeroImage">
@@ -548,6 +548,7 @@ const mapBusiness = x => ({...x,
   afterSalesContent:x.after_sales_content, contactIntro:x.contact_intro,
   openingHours:x.hours, footerDescription:x.footer_description,
   lineQrImage:x.line_qr_image, googleMapsUrl:x.google_maps_url, mapEmbed:x.map_embed,
+  aboutHeroImage:x.about_hero_image,
   aboutStorefrontImage:x.about_storefront_image, aboutInteriorImage:x.about_interior_image,
   aboutDisplayImage:x.about_display_image, servicesHeroImage:x.services_hero_image,
   customJewelryImage:x.custom_jewelry_image, contactHeroImage:x.contact_hero_image,
@@ -863,6 +864,7 @@ async function load() {
   BI.craftsmanshipImage = BI.craftsmanshipImage || LOCAL_ASSETS.sections.craftsmanshipImage;
   BI.afterSalesImage = BI.afterSalesImage || LOCAL_ASSETS.sections.afterSalesImage;
   BI.servicesHeroImage = BI.servicesHeroImage || LOCAL_ASSETS.sections.aboutImage;
+  BI.aboutHeroImage = BI.aboutHeroImage || BI.aboutStorefrontImage || LOCAL_ASSETS.sections.aboutImage;
   BI.lineQrImage = BI.lineQrImage || LOCAL_ASSETS.sections.lineQrImage;
   CATS = (ok(cats) || []).map(mapCategory);
   PRODUCTS = (ok(prods) || []).map(mapProduct).sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
@@ -914,5 +916,6 @@ load();
 </script>
 </body>
 </html>
+
 
 
