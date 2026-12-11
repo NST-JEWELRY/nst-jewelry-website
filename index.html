@@ -287,6 +287,25 @@ h2{line-height:1.25;letter-spacing:-.015em}
 .custom-gallery-controls{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .custom-gallery-controls[hidden]{display:none}
 .custom-gallery-controls button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);background:#fff;color:#111;font:inherit;cursor:pointer}
+
+@media (hover: hover) and (pointer: fine) {
+  .prod .ph, .mgal .main { cursor: zoom-in; }
+  .prod .ph:hover img, .mgal .main:hover::after {
+    transform: scale(1.8);
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  }
+  .mgal .main { position: relative; overflow: hidden; }
+  .mgal .main:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prod .ph img { transition: none; }
+}
 </style>
 <link rel="preconnect" href="https://hdlfiiwtupyschjddazy.supabase.co" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="mobile-web-app-capable" content="yes"></head>
 <body>
@@ -836,6 +855,16 @@ function renderProducts() {
     </div>`;
   }).join("");
 }
+
+document.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse") return;
+  const frame = event.target.closest(".prod .ph, .mgal .main");
+  if (!frame) return;
+  const box = frame.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  frame.style.setProperty("--zoom-x", ((event.clientX - box.left) / box.width * 100) + "%");
+  frame.style.setProperty("--zoom-y", ((event.clientY - box.top) / box.height * 100) + "%");
+});
 
 function openProduct(id) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
