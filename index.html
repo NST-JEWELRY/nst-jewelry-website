@@ -83,11 +83,11 @@ header.scrolled{background:rgba(11,18,32,.96);backdrop-filter:blur(8px)}
 .logo b{font-size:28px;letter-spacing:.3em;font-weight:500}
 .logo small{font-size:11px;letter-spacing:.3em;font-family:var(--sans);margin-top:2px}
 .menu{display:flex;gap:26px;align-items:center;font-size:14px}
-.menu > a,.dd > span{opacity:.88;cursor:pointer}
-.menu > a:hover,.dd:hover > span{opacity:1;color:var(--gold)}
+.menu > a,.dd > a{opacity:.88;cursor:pointer}
+.menu > a:hover,.dd:hover > a,.dd:focus-within > a{opacity:1;color:var(--gold)}
 .dd{position:relative}
 .dd-list{position:absolute;top:100%;left:-16px;background:#fff;color:var(--text);min-width:190px;padding:10px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.12)}
-.dd:hover .dd-list{opacity:1;visibility:visible;transform:none}
+.dd:hover .dd-list,.dd:focus-within .dd-list{opacity:1;visibility:visible;transform:none}
 .dd-list a{display:block;padding:8px 20px;font-size:14px}
 .dd-list a:hover{background:var(--soft);color:var(--gold-dark)}
 .menu .btn{padding:10px 20px}
@@ -300,7 +300,7 @@ h2{line-height:1.25;letter-spacing:-.015em}
     <a href="?view=home#top" class="logo"><b>NST</b><small>JEWELRY</small></a>
     <nav class="menu">
       <a href="?view=home#top">หน้าหลัก</a>
-      <div class="dd"><span>สินค้า ▾</span><div class="dd-list" data-catlinks></div></div>
+      <div class="dd"><a href="?view=collections#shop">สินค้า ▾</a><div class="dd-list" data-catlinks></div></div>
       <a href="?view=custom#customHero">สั่งทำเครื่องประดับ</a>
       <a href="?view=services#servicesHero">บริการ</a>
       <a href="?view=about#aboutHero">เกี่ยวกับเรา</a>
