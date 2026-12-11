@@ -282,6 +282,11 @@ h2{line-height:1.25;letter-spacing:-.015em}
 /* รูปที่สัดส่วนต่างจากกรอบมาก (เช่นรูปมือถือแนวตั้งยาว) แสดงเต็มชิ้นแทนการครอปทิ้ง */
 .prod .ph img.fit{object-fit:contain}
 .mgal .main.fit{background-size:contain;background-repeat:no-repeat}
+.custom-product-image{display:block;width:100%;padding:0;border:0;background:#0B1220;cursor:pointer}
+.custom-product-image img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.custom-gallery-controls{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.custom-gallery-controls[hidden]{display:none}
+.custom-gallery-controls button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);background:#fff;color:#111;font:inherit;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://hdlfiiwtupyschjddazy.supabase.co" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="mobile-web-app-capable" content="yes"></head>
 <body>
@@ -395,7 +400,17 @@ h2{line-height:1.25;letter-spacing:-.015em}
 
 <section class="dark" id="custom">
   <div class="wrap split">
-    <div class="img reveal" data-bg="customJewelryImage"></div>
+    <div class="custom-visual">
+      <div class="img reveal" data-bg="customJewelryImage" id="customStaticImage"></div>
+      <div id="customProductGallery" hidden>
+        <button type="button" class="custom-product-image"><img alt=""></button>
+        <div class="custom-gallery-controls">
+          <button type="button" data-step="-1" aria-label="สินค้าก่อนหน้า">‹</button>
+          <button type="button" data-rotation>หยุดเล่น</button>
+          <button type="button" data-step="1" aria-label="สินค้าถัดไป">›</button>
+        </div>
+      </div>
+    </div>
     <div class="reveal">
       <div class="eyebrow">Custom Jewelry</div>
       <h2>ออกแบบและสั่งทำเครื่องประดับ</h2>
@@ -768,6 +783,44 @@ function renderCategories() {
 }
 
 /* ---------- สินค้า ---------- */
+function renderCustomProductGallery() {
+  if (VIEW !== "custom") return;
+  const slides = PRODUCTS.filter(p => p.featured).flatMap(product => {
+    const url = safeUrl(product.images?.[0] || LOCAL_ASSETS.products[product.slug]);
+    return url ? [{product, url}] : [];
+  });
+  if (!slides.length) return;
+  const gallery = $("#customProductGallery");
+  const imageButton = gallery.querySelector(".custom-product-image");
+  const img = imageButton.querySelector("img");
+  const rotation = gallery.querySelector("[data-rotation]");
+  let index = 0;
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(step = 0) {
+    index = (index + step + slides.length) % slides.length;
+    const {product, url} = slides[index];
+    img.src = url;
+    img.alt = product.name || "เครื่องประดับ";
+    imageButton.setAttribute("aria-label", "ดูรายละเอียด " + img.alt);
+  }
+  function updateRotationLabel() {
+    rotation.textContent = playing ? "หยุดเล่น" : "เล่นอัตโนมัติ";
+  }
+  imageButton.onclick = () => openProduct(slides[index].product.id);
+  gallery.querySelectorAll("[data-step]").forEach(button => {
+    button.onclick = () => show(Number(button.dataset.step));
+  });
+  rotation.onclick = () => { playing = !playing; updateRotationLabel(); };
+  gallery.querySelector(".custom-gallery-controls").hidden = slides.length < 2;
+  show();
+  updateRotationLabel();
+  $("#customStaticImage").hidden = true;
+  gallery.hidden = false;
+  if (slides.length > 1) setInterval(() => {
+    if (playing && !document.hidden && !gallery.matches(":hover, :focus-within") && !$(".modal.open")) show(1);
+  }, 5000);
+}
+
 function renderProducts() {
   const list = currentCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCat);
   $$(".chip").forEach(b => b.classList.toggle("on", b.dataset.chip === currentCat));
@@ -870,7 +923,7 @@ async function load() {
   BI.lineQrImage = BI.lineQrImage || LOCAL_ASSETS.sections.lineQrImage;
   CATS = (ok(cats) || []).map(mapCategory);
   PRODUCTS = (ok(prods) || []).map(mapProduct).sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
-  renderBusiness(); renderCategories(); renderProducts();
+  renderBusiness(); renderCategories(); renderProducts(); renderCustomProductGallery();
   renderReviews((ok(reviews) || []).map(mapReview)); renderFAQ((ok(faq) || []).map(mapFAQ)); renderPromo((ok(promo) || []).map(mapPromotion));
   observeReveal();
   if ([bi,cats,prods].some(r => r.status === "rejected")) {
