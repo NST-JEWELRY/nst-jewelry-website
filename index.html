@@ -282,8 +282,8 @@ h2{line-height:1.25;letter-spacing:-.015em}
 /* รูปที่สัดส่วนต่างจากกรอบมาก (เช่นรูปมือถือแนวตั้งยาว) แสดงเต็มชิ้นแทนการครอปทิ้ง */
 .prod .ph img.fit{object-fit:contain}
 .mgal .main.fit{background-size:contain;background-repeat:no-repeat}
-.custom-product-image{display:block;width:100%;padding:0;border:0;background:#0B1220;cursor:pointer}
-.custom-product-image img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.custom-product-image{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer}
+.custom-product-image img{display:block;width:auto;height:auto;max-width:100%;max-height:min(680px,75svh);object-fit:contain}
 .custom-gallery-controls{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .custom-gallery-controls[hidden]{display:none}
 .custom-gallery-controls button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);background:#fff;color:#111;font:inherit;cursor:pointer}
